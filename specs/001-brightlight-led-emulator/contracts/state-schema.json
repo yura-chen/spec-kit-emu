@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nemocampus.local/contracts/state-schema.json",
+  "title": "BrightLight Emulator Runtime State",
+  "type": "object",
+  "required": [
+    "version",
+    "channels",
+    "connection",
+    "settings"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "channels": {
+      "type": "object",
+      "required": [
+        "A",
+        "B"
+      ],
+      "properties": {
+        "A": { "$ref": "#/$defs/channelState" },
+        "B": { "$ref": "#/$defs/channelState" }
+      },
+      "additionalProperties": false
+    },
+    "connection": { "$ref": "#/$defs/connectionSession" },
+    "settings": { "$ref": "#/$defs/settingsProfile" },
+    "last_error": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "component": { "type": "string" },
+        "occurred_at": { "type": "string", "format": "date-time" },
+        "recoverable": { "type": "boolean" }
+      },
+      "required": [
+        "code",
+        "message",
+        "component",
+        "occurred_at",
+        "recoverable"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "channelState": {
+      "type": "object",
+      "required": [
+        "channel",
+        "power",
+        "rgb",
+        "brightness",
+        "mode",
+        "last_command",
+        "updated_at",
+        "source"
+      ],
+      "properties": {
+        "channel": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B"
+          ]
+        },
+        "power": { "type": "boolean" },
+        "rgb": {
+          "type": "object",
+          "required": [
+            "r",
+            "g",
+            "b"
+          ],
+          "properties": {
+            "r": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "g": { "type": "integer", "minimum": 0, "maximum": 255 },
+            "b": { "type": "integer", "minimum": 0, "maximum": 255 }
+          },
+          "additionalProperties": false
+        },
+        "brightness": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "mode": { "type": "string" },
+        "effect": { "type": ["string", "null"] },
+        "last_command": { "type": "string" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "source": {
+          "type": "string",
+          "enum": [
+            "ui",
+            "ws",
+            "serial",
+            "external_mirror"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "connectionSession": {
+      "type": "object",
+      "required": [
+        "source_mode",
+        "status"
+      ],
+      "properties": {
+        "source_mode": {
+          "type": "string",
+          "enum": [
+            "embedded",
+            "external"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "disconnected",
+            "connecting",
+            "connected",
+            "error"
+          ]
+        },
+        "endpoint": { "type": ["string", "null"] },
+        "connected_at": { "type": ["string", "null"], "format": "date-time" },
+        "last_message_at": { "type": ["string", "null"], "format": "date-time" },
+        "last_sync_version": { "type": ["integer", "null"], "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "settingsProfile": {
+      "type": "object",
+      "required": [
+        "runtime_mode",
+        "serial",
+        "ws_source",
+        "x_client_id",
+        "x_client_type",
+        "ui"
+      ],
+      "properties": {
+        "runtime_mode": {
+          "type": "string",
+          "enum": [
+            "emulator",
+            "device"
+          ]
+        },
+        "serial": {
+          "type": "object",
+          "required": [
+            "port",
+            "baud_rate",
+            "parity",
+            "stop_bits",
+            "data_bits"
+          ],
+          "properties": {
+            "port": { "type": "string" },
+            "baud_rate": { "type": "integer" },
+            "parity": { "type": "string" },
+            "stop_bits": { "type": "string" },
+            "data_bits": { "type": "string" }
+          },
+          "additionalProperties": false
+        },
+        "ws_source": {
+          "type": "string",
+          "enum": [
+            "embedded",
+            "external"
+          ]
+        },
+        "external_ws_url": { "type": ["string", "null"] },
+        "x_client_id": { "type": "string", "default": "ms-lamp-service" },
+        "x_client_type": { "type": "string" },
+        "ui": {
+          "type": "object",
+          "required": [
+            "default_mode",
+            "always_on_top"
+          ],
+          "properties": {
+            "default_mode": {
+              "type": "string",
+              "enum": [
+                "compact",
+                "details"
+              ]
+            },
+            "always_on_top": { "type": "boolean" }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

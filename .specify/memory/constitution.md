@@ -1,50 +1,88 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: template -> 1.0.0
+- Modified principles: placeholder principles replaced with concrete Python emulator principles
+- Added sections: Engineering Standards; Delivery Workflow and Quality Gates
+- Removed sections: none
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md (constitution gate already present)
+  - ✅ .specify/templates/spec-template.md (requirements and success criteria align)
+  - ✅ .specify/templates/tasks-template.md (test-first and phased delivery align)
+  - ✅ .specify/templates/commands/*.md (directory not present, no action required)
+- Deferred TODOs: none
+-->
+
+# LED Lamp Emulator Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Python-First Maintainability
+All production code MUST target Python 3.11+ and use explicit type hints for public
+interfaces. New modules MUST keep a single responsibility and include docstrings for
+non-obvious behavior so emulator rules stay understandable as the protocol surface
+grows.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Protocol Fidelity Over Convenience
+Device communication behavior MUST follow the controller specification and observed
+device behavior, even when that increases implementation complexity. Any intentional
+deviation MUST be documented in feature specs and tested as a known compatibility
+exception.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First Emulation Safety (Non-Negotiable)
+Behavior changes MUST start with failing tests (unit and/or integration) that capture
+expected lamp state transitions, command parsing, and error handling. Implementation is
+accepted only after tests pass locally and no existing compatibility tests regress.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Deterministic State and Time Control
+State transitions MUST be deterministic and reproducible. Time-dependent logic MUST be
+driven through injectable clocks or controllable schedulers so tests can validate fades,
+timers, and scene transitions without flakiness.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Observability and Backward Compatibility
+Runtime behavior MUST emit structured logs for command input, state changes, and
+warnings without leaking secrets. Public command/response contracts MUST remain backward
+compatible unless a versioned breaking change is explicitly approved and documented.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Engineering Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Packaging and tooling MUST use a single canonical path (`pyproject.toml`) for
+  dependencies, linting, and test commands.
+- Static checks MUST include formatting and linting before merge (for example:
+  `ruff format`, `ruff check`, and equivalent configured tooling).
+- Project layout SHOULD separate protocol handling, state model, transport adapters, and
+  test fixtures to keep hardware emulation logic isolated.
+- External I/O (serial, sockets, files) MUST be abstracted behind interfaces so emulator
+  core logic remains testable without hardware.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Delivery Workflow and Quality Gates
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Every feature starts with `/speckit.specify`, then `/speckit.plan`, then
+  `/speckit.tasks`; implementation begins only after constitution checks pass.
+- Each user story MUST define independent acceptance scenarios and measurable success
+  criteria before coding.
+- Pull requests MUST show: test evidence, compatibility impact, and any protocol
+  assumptions introduced.
+- Releases SHOULD include a short changelog section listing behavior changes relevant to
+  Brightlight controller users.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution is the top-level engineering policy for this repository and overrides
+conflicting local conventions.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Amendment process:
+- Propose changes in a pull request that includes rationale, migration impact, and
+  affected templates or workflows.
+- Require at least one reviewer approval before merge.
+- Update version using semantic versioning:
+  - MAJOR: principle removals or incompatible governance changes.
+  - MINOR: new principle/section or materially expanded guidance.
+  - PATCH: clarifications, wording improvements, or typo fixes.
+
+Compliance process:
+- Every plan MUST include a constitution check and document any justified exceptions.
+- Every implementation PR MUST confirm compliance with test-first, determinism, and
+  backward compatibility principles.
+- Temporary exceptions MUST include expiry criteria and owner.
+
+**Version**: 1.0.0 | **Ratified**: 2026-04-15 | **Last Amended**: 2026-04-15

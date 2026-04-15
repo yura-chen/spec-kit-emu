@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BrightLight LED Emulator</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main>
+      <section id="compact-mode" class="mode mode-active">
+        <h1>BrightLight Emulator</h1>
+        <div class="lamp-grid">
+          <div class="lamp-card">
+            <h2>Channel A</h2>
+            <button id="lamp-a" class="lamp-circle"></button>
+          </div>
+          <div class="lamp-card">
+            <h2>Channel B</h2>
+            <button id="lamp-b" class="lamp-circle"></button>
+          </div>
+        </div>
+        <button id="open-details" class="action-btn">Open Details</button>
+      </section>
+
+      <section id="details-mode" class="mode">
+        <header class="details-header">
+          <button id="back-compact" class="action-btn">Back</button>
+          <h2>Details</h2>
+        </header>
+
+        <nav class="tabs">
+          <button class="tab tab-active" data-tab="control">Control</button>
+          <button class="tab" data-tab="state">State</button>
+          <button class="tab" data-tab="settings">Device Settings</button>
+        </nav>
+
+        <section id="tab-control" class="tab-panel tab-panel-active">
+          <div class="row">
+            <label for="control-channel">Channel</label>
+            <select id="control-channel">
+              <option value="A">A</option>
+              <option value="B">B</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="color-input">Color</label>
+            <input id="color-input" type="color" value="#ffffff" />
+            <button id="send-color" class="action-btn">Set Color</button>
+          </div>
+          <div class="row">
+            <label for="raw-command">Raw</label>
+            <input id="raw-command" type="text" placeholder="A:SET RGB 255 0 0" />
+            <button id="send-raw" class="action-btn">Send</button>
+          </div>
+        </section>
+
+        <section id="tab-state" class="tab-panel">
+          <pre id="state-json"></pre>
+        </section>
+
+        <section id="tab-settings" class="tab-panel">
+          <div class="row">
+            <label for="runtime-mode">Mode</label>
+            <select id="runtime-mode">
+              <option value="emulator">emulator</option>
+              <option value="device">device</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="serial-port">Serial Port</label>
+            <input id="serial-port" type="text" />
+          </div>
+          <div class="row">
+            <label for="serial-baud">Baud</label>
+            <input id="serial-baud" type="number" />
+          </div>
+          <div class="row">
+            <label for="ws-source">WebSocket Source</label>
+            <select id="ws-source">
+              <option value="embedded">embedded</option>
+              <option value="external">external</option>
+            </select>
+          </div>
+          <div class="row">
+            <label for="external-url">External URL</label>
+            <input id="external-url" type="url" />
+          </div>
+          <div class="row">
+            <label for="x-client-id">x-client-id</label>
+            <input id="x-client-id" type="text" value="ms-lamp-service" />
+          </div>
+          <div class="row">
+            <label for="x-client-type">x-client-type</label>
+            <input id="x-client-type" type="text" value="desktop-emulator" />
+          </div>
+          <button id="save-settings" class="action-btn">Save Settings</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
